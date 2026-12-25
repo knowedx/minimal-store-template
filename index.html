@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimal Dark Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 antialiased">
+  <header class="border-b border-neutral-800 px-6 py-4">
+    <div class="mx-auto flex max-w-6xl items-center justify-between">
+      <a href="#" class="text-lg font-bold tracking-widest uppercase">Brand</a>
+      <nav class="flex gap-6 text-sm text-neutral-400">
+        <a href="#products" class="hover:text-white transition">Shop</a>
+        <a href="#about" class="hover:text-white transition">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-16">
+    <section class="mb-20 text-center">
+      <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
+        Built for Everyday Performance
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-neutral-400">
+        Clean, minimalist essentials designed with zero distractions.
+      </p>
+      <a href="#products" class="mt-8 inline-block rounded-md bg-white px-6 py-3 text-sm font-semibold text-neutral-950 hover:bg-neutral-200 transition">
+        Browse Collection
+      </a>
+    </section>
+
+    <section id="products" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-600">
+        <div class="aspect-square w-full rounded-md bg-neutral-800"></div>
+        <div class="mt-4 flex items-center justify-between">
+          <h2 class="font-medium">Compression Tee</h2>
+          <span class="text-neutral-400">$35</span>
+        </div>
+        <button class="mt-4 w-full rounded-md border border-neutral-700 py-2 text-sm hover:bg-white hover:text-neutral-950 transition">
+          Add to Cart
+        </button>
+      </article>
+
+      <article class="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-600">
+        <div class="aspect-square w-full rounded-md bg-neutral-800"></div>
+        <div class="mt-4 flex items-center justify-between">
+          <h2 class="font-medium">Long Sleeve Fit</h2>
+          <span class="text-neutral-400">$42</span>
+        </div>
+        <button class="mt-4 w-full rounded-md border border-neutral-700 py-2 text-sm hover:bg-white hover:text-neutral-950 transition">
+          Add to Cart
+        </button>
+      </article>
+
+      <article class="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-600">
+        <div class="aspect-square w-full rounded-md bg-neutral-800"></div>
+        <div class="mt-4 flex items-center justify-between">
+          <h2 class="font-medium">Training Shorts</h2>
+          <span class="text-neutral-400">$38</span>
+        </div>
+        <button class="mt-4 w-full rounded-md border border-neutral-700 py-2 text-sm hover:bg-white hover:text-neutral-950 transition">
+          Add to Cart
+        </button>
+      </article>
+    </section>
+  </main>
+
+  <footer id="about" class="border-t border-neutral-800 py-8 text-center text-xs text-neutral-500">
+    Minimal Dark Store Template &middot; MIT License
+  </footer>
+</body>
+</html>
