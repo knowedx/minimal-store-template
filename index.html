@@ -7,18 +7,21 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-neutral-950 text-neutral-100 antialiased">
-  <header class="border-b border-neutral-800 px-6 py-4">
+  <header class="sticky top-0 z-30 border-b border-neutral-800 bg-neutral-950/90 backdrop-blur px-6 py-4">
     <div class="mx-auto flex max-w-6xl items-center justify-between">
       <a href="#" class="text-lg font-bold tracking-widest uppercase">Brand</a>
-      <nav class="flex gap-6 text-sm text-neutral-400">
+      <nav class="flex items-center gap-6 text-sm text-neutral-400">
         <a href="#products" class="hover:text-white transition">Shop</a>
         <a href="#about" class="hover:text-white transition">About</a>
+        <button id="cart-toggle" class="rounded-md border border-neutral-700 px-3 py-1.5 text-neutral-100 hover:bg-white hover:text-neutral-950 transition">
+          Cart (<span id="cart-count">0</span>)
+        </button>
       </nav>
     </div>
   </header>
 
   <main class="mx-auto max-w-6xl px-6 py-16">
-    <section class="mb-20 text-center">
+    <section class="mb-16 text-center">
       <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
         Built for Everyday Performance
       </h1>
@@ -30,44 +33,46 @@
       </a>
     </section>
 
-    <section id="products" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      <article class="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-600">
-        <div class="aspect-square w-full rounded-md bg-neutral-800"></div>
-        <div class="mt-4 flex items-center justify-between">
-          <h2 class="font-medium">Compression Tee</h2>
-          <span class="text-neutral-400">$35</span>
+    <section id="products">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <h2 class="text-xl font-semibold tracking-tight">Collection</h2>
+        <div class="flex gap-2" id="filters">
+          <button data-filter="all" class="filter-btn rounded-md bg-white px-3 py-1.5 text-xs font-medium text-neutral-950 transition">All</button>
+          <button data-filter="tops" class="filter-btn rounded-md border border-neutral-800 px-3 py-1.5 text-xs font-medium text-neutral-400 hover:border-neutral-600 hover:text-white transition">Tops</button>
+          <button data-filter="bottoms" class="filter-btn rounded-md border border-neutral-800 px-3 py-1.5 text-xs font-medium text-neutral-400 hover:border-neutral-600 hover:text-white transition">Bottoms</button>
         </div>
-        <button class="mt-4 w-full rounded-md border border-neutral-700 py-2 text-sm hover:bg-white hover:text-neutral-950 transition">
-          Add to Cart
-        </button>
-      </article>
+      </div>
 
-      <article class="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-600">
-        <div class="aspect-square w-full rounded-md bg-neutral-800"></div>
-        <div class="mt-4 flex items-center justify-between">
-          <h2 class="font-medium">Long Sleeve Fit</h2>
-          <span class="text-neutral-400">$42</span>
-        </div>
-        <button class="mt-4 w-full rounded-md border border-neutral-700 py-2 text-sm hover:bg-white hover:text-neutral-950 transition">
-          Add to Cart
-        </button>
-      </article>
-
-      <article class="rounded-lg border border-neutral-800 bg-neutral-900 p-4 transition hover:border-neutral-600">
-        <div class="aspect-square w-full rounded-md bg-neutral-800"></div>
-        <div class="mt-4 flex items-center justify-between">
-          <h2 class="font-medium">Training Shorts</h2>
-          <span class="text-neutral-400">$38</span>
-        </div>
-        <button class="mt-4 w-full rounded-md border border-neutral-700 py-2 text-sm hover:bg-white hover:text-neutral-950 transition">
-          Add to Cart
-        </button>
-      </article>
+      <div id="product-grid" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
   </main>
 
-  <footer id="about" class="border-t border-neutral-800 py-8 text-center text-xs text-neutral-500">
+  <div id="cart-overlay" class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-sm"></div>
+  <aside id="cart-drawer" class="fixed right-0 top-0 z-50 flex h-full w-full max-w-sm translate-x-full flex-col border-l border-neutral-800 bg-neutral-950 transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-neutral-800 px-6 py-4">
+      <h2 class="text-base font-semibold">Your Cart</h2>
+      <button id="cart-close" class="text-sm text-neutral-400 hover:text-white">Close</button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+      <p class="text-sm text-neutral-500">Your cart is empty.</p>
+    </div>
+    <div class="border-t border-neutral-800 px-6 py-4">
+      <div class="mb-4 flex items-center justify-between text-sm">
+        <span class="text-neutral-400">Subtotal</span>
+        <span id="cart-total" class="font-semibold">$0</span>
+      </div>
+      <button id="checkout-btn" class="w-full rounded-md bg-white py-2.5 text-sm font-semibold text-neutral-950 hover:bg-neutral-200 transition">
+        Checkout
+      </button>
+    </div>
+  </aside>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded-md border border-neutral-700 bg-neutral-900 px-4 py-2 text-xs text-neutral-100 shadow-lg"></div>
+
+  <footer id="about" class="mt-20 border-t border-neutral-800 py-8 text-center text-xs text-neutral-500">
     Minimal Dark Store Template &middot; MIT License
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
